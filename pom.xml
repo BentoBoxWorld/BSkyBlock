@@ -32,7 +32,7 @@
 
     <ciManagement>
         <system>jenkins</system>
-        <url>http://ci.codemc.org/job/BentoBoxWorld/job/BSkyBlock</url>
+        <url>https://ci.codemc.io/job/BentoBoxWorld/job/BSkyBlock</url>
     </ciManagement>
 
     <issueManagement>
@@ -43,7 +43,7 @@
     <distributionManagement>
         <repository>
             <id>bentoboxworld</id>
-            <url>https://repo.codemc.org/repository/bentoboxworld/</url>
+            <url>https://repo.codemc.io/repository/bentoboxworld/</url>
         </repository>
     </distributionManagement>
 
@@ -123,7 +123,7 @@
         <!-- BentoBox releases -->
         <repository>
             <id>bentoboxworld</id>
-            <url>https://repo.codemc.org/repository/bentoboxworld/</url>
+            <url>https://repo.codemc.io/repository/bentoboxworld/</url>
             <releases><enabled>true</enabled></releases>
             <snapshots><enabled>false</enabled></snapshots>
         </repository>
@@ -144,7 +144,7 @@
         <!-- General Maven public mirror -->
         <repository>
             <id>codemc-repo</id>
-            <url>https://repo.codemc.org/repository/maven-public/</url>
+            <url>https://repo.codemc.io/repository/maven-public/</url>
             <releases><enabled>true</enabled></releases>
             <snapshots><enabled>false</enabled></snapshots>
         </repository>
