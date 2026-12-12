@@ -1,4 +1,7 @@
 ---
+meta:
+  authors:
+  - x9nico
 bskyblock:
   sign:
     line0: "<red>BSkyBlock</red>"
