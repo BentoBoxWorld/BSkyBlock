@@ -158,12 +158,12 @@ world:
     NATURAL_SPAWNING_OUTSIDE_RANGE: true
     LIQUIDS_FLOWING_OUT: false
     VISITOR_TRIGGER_RAID: true
-    REMOVE_MOBS: false
+    REMOVE_MOBS: true
     ENDER_CHEST: false
     TREES_GROWING_OUTSIDE_RANGE: false
     WITHER_DAMAGE: false
     BIOMES_WORLD_PROTECTION: true
-    PISTON_PUSH: false
+    PISTON_PUSH: true
     COARSE_DIRT_TILLING: true
     ENDERMAN_GRIEFING: true
     CLEAN_SUPER_FLAT: false
@@ -180,6 +180,16 @@ world:
     ITEM_FRAME_DAMAGE: false
     ENTITY_PORTAL_TELEPORT: false
     SPAWNER_SPAWN_EGGS: true
+    ITEM_DROP: true
+    ITEM_PICKUP: true
+    EXPERIENCE_PICKUP: true
+    HURT_MONSTERS: true
+    FISHING: true
+    BOAT: true
+    RIDING: true
+    ELYTRA: true
+    ENDER_PEARL: true
+    EXPERIENCE_BOTTLE_THROWING: true
   # These are the default protection settings for new islands.
   # The value is the minimum island rank required allowed to do the action
   # Ranks are the following:
@@ -271,7 +281,7 @@ world:
     SCULK_SHRIEKER: 500
     GATE: 0
     SMITHING: 500
-    EXPERIENCE_PICKUP: 500
+    EXPERIENCE_PICKUP: 0
     HOPPER: 500
     CANDLES: 500
     LEASH: 500
@@ -284,6 +294,9 @@ world:
     BARREL: 500
     CARTOGRAPHY: 500
     COLLECT_POWDERED_SNOW: 500
+    FISHING: 0
+    RAID_TRIGGER: 500
+    CRAFTER: 500
   # These are the default settings for new islands
   default-island-settings:
     PVP_END: false
@@ -304,7 +317,15 @@ world:
   # These settings/flags are hidden from users
   # Ops can toggle hiding in-game using SHIFT-LEFT-CLICK on flags in settings
   # Added since 1.4.1.
-  hidden-flags: []
+  hidden-flags:
+  - TNT_DAMAGE
+  - BLOCK_EXPLODE_DAMAGE
+  - FIRE_BURNING
+  - FIRE_IGNITE
+  - FIRE_SPREAD
+  - LEAF_DECAY
+  - ENDERMAN_TELEPORT
+  - SHULKER_TELEPORT
   # Visitor banned commands - Visitors to islands cannot use these commands in this world
   visitor-banned-commands:
   - spawner
@@ -315,7 +336,29 @@ world:
   falling-banned-commands:
   - warp
   - spawn
+  # Per-world override for vanilla structure generation and structure searches
+  # (/locate, Eyes of Ender, explorer/treasure maps, dolphins, cartographer trades).
+  # BSkyBlock's own void generator places no structures, so this only matters if
+  # use-own-generator is true and another generator creates the worlds.
+  # Key is the vanilla structure id (e.g. trial_chambers, ancient-city), value is:
+  #   false - disable the structure in BSkyBlock worlds
+  #   true  - force it on even if BentoBox's global world.disabled-structures disables it
+  # Structures not listed inherit BentoBox's global world.disabled-structures setting.
+  # Example:
+  #   structure-settings:
+  #     monument: false
+  #     trial_chambers: false
+  # Requires BentoBox 3.19.1 or later.
+  # Added since 1.21.0.
+  structure-settings: {}
 island:
+  # Disable the team system in BSkyBlock worlds.
+  # When true, players cannot invite, accept team invites, kick, leave, promote, demote
+  # or change island owner. Trust and coop still work and are the alternative to teams.
+  # After turning this on, run /bsbadmin team disbandall once to remove existing team members.
+  # Requires BentoBox 3.16.0 or later.
+  # Added since 1.21.0.
+  teams-disabled: false
   # Default max team size
   # Permission size cannot be less than the default below. 
   max-team-size: 4
@@ -485,12 +528,18 @@ island:
       require-confirmation: true
   deaths:
     # Whether deaths are counted or not.
+    # If false, BentoBox does not count deaths and the Level addon does not record deaths against islands.
     counted: true
     # Maximum number of deaths to count. The death count can be used by add-ons.
+    # Since Level 2.29.0 this also caps how many deaths each member can contribute to an island's death penalty.
     max: 10
-    # When a player joins a team, reset their death count
+    # When a player joins a team, reset their death count.
+    # This only affects BentoBox's own per-player death count, used by the %bskyblock_deaths% placeholder.
+    # Since Level 2.29.0, island levels use per-island death tracking and are not affected by this setting.
     team-join-reset: true
-    # Reset player death count when they start a new island or reset an island
+    # Reset player death count when they start a new island or reset an island.
+    # This only affects BentoBox's own per-player death count.
+    # Since Level 2.29.0 the Level addon clears an island's own death record automatically when it is reset or deleted.
     # Added since 1.6.0.
     reset-on-new-island: true
 protection:
