@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.atLeast;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -69,25 +70,38 @@ class ChunkGeneratorWorldTest extends CommonTestSetup {
     }
 
     /**
-     * Test method for {@link ChunkGeneratorWorld#generateNoise} in the overworld with no sea (void).
+     * Test method for {@link ChunkGeneratorWorld#generateSurface} in the overworld with no sea (void).
      */
     @Test
-    void testGenerateNoiseOverworldVoid() {
-        cg.generateNoise(cgWorld, random, 0, 0, data);
+    void testGenerateSurfaceOverworldVoid() {
+        cg.generateSurface(cgWorld, random, 0, 0, data);
         // Void - no water fill
         verify(data, never()).setRegion(anyInt(), anyInt(), anyInt(), anyInt(), anyInt(), anyInt(), any(Material.class));
     }
 
     /**
-     * Test method for {@link ChunkGeneratorWorld#generateNoise} in the overworld with a sea.
+     * Test method for {@link ChunkGeneratorWorld#generateSurface} in the overworld with a sea.
      */
     @Test
-    void testGenerateNoiseOverworldSea() {
+    void testGenerateSurfaceOverworldSea() {
         // Set sea height
         settings.setSeaHeight(10);
-        cg.generateNoise(cgWorld, random, 0, 0, data);
+        cg.generateSurface(cgWorld, random, 0, 0, data);
         // Water. Blocks = 16 x 16 x 11 because block 0
         verify(data).setRegion(0, 0, 0, 16, 11, 16, Material.WATER);
+    }
+
+    /**
+     * From Minecraft 26.4 solid blocks placed in the noise stage turn into stone, so
+     * nothing may be placed there.
+     */
+    @Test
+    void testGenerateNoisePlacesNothing() {
+        settings.setSeaHeight(10);
+        cg.generateNoise(cgWorld, random, 0, 0, data);
+        when(cgWorld.getEnvironment()).thenReturn(World.Environment.NETHER);
+        cg.generateNoise(cgWorld, random, 0, 0, data);
+        verifyNoInteractions(data);
     }
 
     /**
@@ -112,12 +126,12 @@ class ChunkGeneratorWorldTest extends CommonTestSetup {
     }
 
     /**
-     * Test method for {@link ChunkGeneratorWorld#generateNoise} in the End (void).
+     * Test method for {@link ChunkGeneratorWorld#generateSurface} in the End (void).
      */
     @Test
-    void testGenerateNoiseEnd() {
+    void testGenerateSurfaceEnd() {
         when(cgWorld.getEnvironment()).thenReturn(World.Environment.THE_END);
-        cg.generateNoise(cgWorld, random, 0, 0, data);
+        cg.generateSurface(cgWorld, random, 0, 0, data);
         // Void - no region fill
         verify(data, never()).setRegion(anyInt(), anyInt(), anyInt(), anyInt(), anyInt(), anyInt(), any(Material.class));
     }
@@ -134,24 +148,24 @@ class ChunkGeneratorWorldTest extends CommonTestSetup {
     }
 
     /**
-     * Test method for {@link ChunkGeneratorWorld#generateNoise} in the Nether with a roof.
+     * Test method for {@link ChunkGeneratorWorld#generateSurface} in the Nether with a roof.
      */
     @Test
-    void testGenerateNoiseNetherWithRoof() {
+    void testGenerateSurfaceNetherWithRoof() {
         when(cgWorld.getEnvironment()).thenReturn(World.Environment.NETHER);
-        cg.generateNoise(cgWorld, random, 0, 0, data);
+        cg.generateSurface(cgWorld, random, 0, 0, data);
         // Nether roof - at least bedrock layer
         verify(data, atLeast(64)).setBlock(anyInt(), anyInt(), anyInt(), eq(Material.BEDROCK));
     }
 
     /**
-     * Test method for {@link ChunkGeneratorWorld#generateNoise} in the Nether with no roof.
+     * Test method for {@link ChunkGeneratorWorld#generateSurface} in the Nether with no roof.
      */
     @Test
-    void testGenerateNoiseNetherNoRoof() {
+    void testGenerateSurfaceNetherNoRoof() {
         settings.setNetherRoof(false);
         when(cgWorld.getEnvironment()).thenReturn(World.Environment.NETHER);
-        cg.generateNoise(cgWorld, random, 0, 0, data);
+        cg.generateSurface(cgWorld, random, 0, 0, data);
         // No nether roof blocks set
         verify(data, never()).setBlock(anyInt(), anyInt(), anyInt(), any(Material.class));
     }
