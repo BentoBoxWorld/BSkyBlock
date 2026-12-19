@@ -44,8 +44,14 @@ public class ChunkGeneratorWorld extends ChunkGenerator {
         return false;
     }
 
+    /**
+     * Places the sea and the nether roof.
+     * <p>
+     * This must not be done in {@code generateNoise}. From Minecraft 26.4 the noise stage only
+     * keeps air, fluids and "solid", so every solid block placed there turns into stone.
+     */
     @Override
-    public void generateNoise(@NonNull WorldInfo worldInfo, @NonNull Random random, int chunkX, int chunkZ, @NonNull ChunkData chunkData) {
+    public void generateSurface(@NonNull WorldInfo worldInfo, @NonNull Random random, int chunkX, int chunkZ, @NonNull ChunkData chunkData) {
         if (worldInfo.getEnvironment() == Environment.NORMAL && addon.getSettings().getSeaHeight() > 0) {
             chunkData.setRegion(0, worldInfo.getMinHeight(), 0, 16, addon.getSettings().getSeaHeight() + 1, 16, Material.WATER);
         }
