@@ -29,7 +29,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
-import org.mockito.MockedConstruction;
 import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 import org.mockito.stubbing.Answer;
@@ -150,11 +149,10 @@ class BSkyBlockTest extends CommonTestSetup {
      * If the settings cannot be loaded the addon must disable itself and not carry on loading.
      */
     @Test
-    @SuppressWarnings("rawtypes")
     void testOnLoadSettingsDoNotLoad() {
         BSkyBlock broken;
         // A mocked Config returns null settings
-        try (MockedConstruction<Config> _ = mockConstruction(Config.class)) {
+        try (var _ = mockConstruction(Config.class)) {
             broken = new BSkyBlock();
         }
         broken.setDataFolder(addon.getDataFolder());
