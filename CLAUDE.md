@@ -59,7 +59,7 @@ Surefire is configured with `--add-opens` JVM args for Java 25 module access (ne
 - `plugin.yml` — Paper plugin descriptor
 - `config.yml` — Default configuration (island settings, world properties, biomes, game rules)
 - `locales/` — 22 language files
-- `blueprints/` — Island blueprint `.blu` and `.json` files
+- `blueprints/` — Island blueprints (`.blueprint`, plain JSON) and blueprint bundles (`.json`)
 
 ## Dependency Source Lookup
 
