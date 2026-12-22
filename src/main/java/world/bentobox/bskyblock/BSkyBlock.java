@@ -36,7 +36,10 @@ public class BSkyBlock extends GameModeAddon implements Listener {
         // Save the default config from config.yml
         saveDefaultConfig();
         // Load settings from config.yml. This will check if there are any issues with it too.
-        loadSettings();
+        if (!loadSettings()) {
+            // The addon is now disabled, so there is nothing more to set up
+            return;
+        }
         // Chunk generator
         chunkGenerator = settings.isUseOwnGenerator() ? null : new ChunkGeneratorWorld(this);
         // Register commands

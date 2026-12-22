@@ -2,12 +2,12 @@ package world.bentobox.bskyblock.commands;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.util.Collections;
 
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 
 import world.bentobox.bentobox.api.addons.Addon;
 import world.bentobox.bentobox.api.addons.AddonDescription;
@@ -35,10 +35,10 @@ class IslandAboutCommandTest {
         boolean result = c.execute(user, "", Collections.emptyList());
         assertTrue(result);
         // Verify all four lines
-        Mockito.verify(user).sendRawMessage("About BSkyBlock 1.2.3:");
-        Mockito.verify(user).sendRawMessage("Copyright (c) 2017 - 2026 tastybento, others");
-        Mockito.verify(user).sendRawMessage("See https://www.eclipse.org/legal/epl-2.0/");
-        Mockito.verify(user).sendRawMessage("for license information.");
+        verify(user).sendRawMessage("About BSkyBlock 1.2.3:");
+        verify(user).sendRawMessage("Copyright (c) 2017 - 2026 tastybento, others");
+        verify(user).sendRawMessage("See https://www.eclipse.org/legal/epl-2.0/");
+        verify(user).sendRawMessage("for license information.");
     }
 
 }
