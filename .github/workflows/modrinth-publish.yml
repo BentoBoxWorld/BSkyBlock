@@ -93,6 +93,7 @@ jobs:
             26.2
             26.3
             26.4
+            26.4.1
 
           # Path to the built JAR — Maven produces BSkyBlock-<version>.jar in target/
           # Note: glob patterns are not supported; use the release tag directly.
