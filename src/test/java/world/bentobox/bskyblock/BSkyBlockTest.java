@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockConstruction;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.io.File;
@@ -31,7 +33,9 @@ import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 import org.mockito.stubbing.Answer;
 
+import world.bentobox.bentobox.api.addons.Addon.State;
 import world.bentobox.bentobox.api.addons.AddonDescription;
+import world.bentobox.bentobox.api.configuration.Config;
 import world.bentobox.bentobox.api.user.User;
 import world.bentobox.bentobox.database.AbstractDatabaseHandler;
 import world.bentobox.bentobox.database.DatabaseSetup;
@@ -142,6 +146,28 @@ class BSkyBlockTest extends CommonTestSetup {
     }
 
     /**
+     * If the settings cannot be loaded the addon must disable itself and not carry on loading.
+     */
+    @Test
+    void testOnLoadSettingsDoNotLoad() {
+        BSkyBlock broken;
+        // A mocked Config returns null settings
+        try (var _ = mockConstruction(Config.class)) {
+            broken = new BSkyBlock();
+        }
+        broken.setDataFolder(addon.getDataFolder());
+        broken.setFile(addon.getFile());
+        broken.setDescription(addon.getDescription());
+
+        broken.onLoad();
+
+        assertEquals(State.DISABLED, broken.getState());
+        assertTrue(broken.getPlayerCommand().isEmpty());
+        assertTrue(broken.getAdminCommand().isEmpty());
+        verify(plugin).logError("[bskyblock] BSkyBlock settings could not load! Addon disabled.");
+    }
+
+    /**
      * Test method for {@link world.bentobox.bskyblock.BSkyBlock#onEnable()}.
      */
     @Test
@@ -170,9 +196,9 @@ class BSkyBlockTest extends CommonTestSetup {
     void testCreateWorlds() {
         addon.onLoad();
         addon.createWorlds();
-        Mockito.verify(plugin).log("[bskyblock] Creating BSkyBlock world ...");
-        Mockito.verify(plugin).log("[bskyblock] Creating BSkyBlock's Nether...");
-        Mockito.verify(plugin).log("[bskyblock] Creating BSkyBlock's End World...");
+        verify(plugin).log("[bskyblock] Creating BSkyBlock world ...");
+        verify(plugin).log("[bskyblock] Creating BSkyBlock's Nether...");
+        verify(plugin).log("[bskyblock] Creating BSkyBlock's End World...");
     }
 
     /**
