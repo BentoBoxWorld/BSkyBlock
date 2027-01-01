@@ -110,6 +110,22 @@
                 <build.number></build.number>
             </properties>
         </profile>
+        <profile>
+            <!-- Skips SonarCloud analysis when the environment variable
+                SONAR_TOKEN is missing or empty, such as in GitHub builds of pull
+                requests from forks, which cannot read repository secrets. -->
+            <!-- To analyze without SONAR_TOKEN, for example with
+                -Dsonar.token, add -Dsonar.skip=false. -->
+            <id>no-sonar-token</id>
+            <activation>
+                <property>
+                    <name>!env.SONAR_TOKEN</name>
+                </property>
+            </activation>
+            <properties>
+                <sonar.skip>true</sonar.skip>
+            </properties>
+        </profile>
     </profiles>
 
     <repositories>
